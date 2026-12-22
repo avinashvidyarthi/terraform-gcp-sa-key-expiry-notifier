@@ -1,0 +1,17 @@
+{
+  "name": "sa-key-expiry-notifier-scanner",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Scans GCP projects for USER_MANAGED service account keys at configured day-remaining checkpoints and notifies enabled channels concurrently.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "@google-cloud/resource-manager": "^7.3.1",
+    "googleapis": "^191.0.0"
+  }
+}

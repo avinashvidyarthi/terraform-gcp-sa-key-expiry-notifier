@@ -1,0 +1,49 @@
+name: sa-key-expiry-notifier
+host_project_id: my-host-project
+region: asia-south1
+
+build:
+  mode: local # local builds+pushes via local Docker during apply; prebuilt pins image_uri (pipeline-built images)
+  image_tag: latest
+  force_rebuild: false
+  deployer_principals:
+    - "user:deployer@example.com"
+  artifact_registry:
+    create: true
+    repository_id: sa-key-notifier-images
+    location: asia-south1
+
+scan:
+  folder_ids: []
+  project_ids: ["my-host-project"]
+  exclude_project_ids: []
+
+notifications:
+  days: [10, 5, 2] # add 0 and/or -7 for expiry-day / overdue reminders
+  storage: env # secret_manager | env
+  create_secrets: false
+  secret_version: latest
+  channels:
+    discord:
+      enabled: true
+      report_always: true
+      webhook_url: https://discord.com/api/webhooks/YOUR_ID/YOUR_TOKEN
+      existing_secret: null
+
+schedule:
+  cron: "0 9 * * *"
+  time_zone: Asia/Kolkata
+
+job:
+  max_concurrency: 8
+  timeout: 900s
+  max_retries: 1
+  cpu: "1"
+  memory: 512Mi
+
+resource_names: {}
+labels: {}
+
+backend:
+  bucket: my-tfstate-bucket
+  prefix: sa-key-expiry-notifier/terraform/state
