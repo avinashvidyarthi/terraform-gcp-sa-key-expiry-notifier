@@ -209,8 +209,8 @@ gcloud storage buckets add-iam-policy-binding gs://my-tfstate-bucket \
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/avinashvidyarthi/gcp-sa-key-expiry-notification
-cd gcp-sa-key-expiry-notification
+git clone https://github.com/avinashvidyarthi/terraform-gcp-sa-key-expiry-notifier
+cd terraform-gcp-sa-key-expiry-notifier
 ```
 
 ### 2. Create your config.yaml
@@ -316,7 +316,7 @@ Pin to a specific Git tag or commit SHA so your deployments are reproducible:
 
 ```hcl
 module "sa_key_expiry_notifier" {
-  source = "github.com/avinashvidyarthi/gcp-sa-key-expiry-notification?ref=v1.0.0"
+  source = "github.com/avinashvidyarthi/terraform-gcp-sa-key-expiry-notifier?ref=v1.0.0"
 
   config_path = "${path.module}/sa-key-notifier-config.yaml"
 }
@@ -326,7 +326,7 @@ Pin to a commit SHA for even tighter reproducibility:
 
 ```hcl
 module "sa_key_expiry_notifier" {
-  source = "github.com/avinashvidyarthi/gcp-sa-key-expiry-notification?ref=abc1234"
+  source = "github.com/avinashvidyarthi/terraform-gcp-sa-key-expiry-notifier?ref=abc1234"
 
   config_path = "${path.module}/sa-key-notifier-config.yaml"
 }
@@ -377,7 +377,7 @@ provider "google" {
 }
 
 module "sa_key_expiry_notifier" {
-  source = "github.com/avinashvidyarthi/gcp-sa-key-expiry-notification?ref=v1.0.0"
+  source = "github.com/avinashvidyarthi/terraform-gcp-sa-key-expiry-notifier?ref=v1.0.0"
 
   config_path = "${path.module}/sa-key-notifier-config.yaml"
 }
@@ -481,7 +481,7 @@ your-terraform-repo/
 ```hcl
 # environments/prod/main.tf
 module "sa_key_expiry_notifier" {
-  source      = "github.com/avinashvidyarthi/gcp-sa-key-expiry-notification?ref=v1.0.0"
+  source      = "github.com/avinashvidyarthi/terraform-gcp-sa-key-expiry-notifier?ref=v1.0.0"
   config_path = "${path.module}/sa-key-notifier.yaml"
 }
 ```
@@ -489,7 +489,7 @@ module "sa_key_expiry_notifier" {
 ```hcl
 # environments/staging/main.tf
 module "sa_key_expiry_notifier" {
-  source      = "github.com/avinashvidyarthi/gcp-sa-key-expiry-notification?ref=v1.0.0"
+  source      = "github.com/avinashvidyarthi/terraform-gcp-sa-key-expiry-notifier?ref=v1.0.0"
   config_path = "${path.module}/sa-key-notifier.yaml"
 }
 ```
@@ -526,7 +526,7 @@ provider "google" {
 }
 
 module "sa_key_expiry_notifier" {
-  source = "github.com/avinashvidyarthi/gcp-sa-key-expiry-notification?ref=v1.0.0"
+  source = "github.com/avinashvidyarthi/terraform-gcp-sa-key-expiry-notifier?ref=v1.0.0"
 
   config_path = "${path.module}/sa-key-notifier-config.yaml"
 
